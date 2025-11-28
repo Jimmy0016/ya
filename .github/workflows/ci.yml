@@ -54,9 +54,8 @@ jobs:
       uses: docker/build-push-action@v4
       with:
         context: .
-        file: ./jimmy.dockerfile
         push: true
-        tags: ghcr.io/jimmy0016/jimmy:3.0.0
+        tags: ghcr.io/jimmy0016/jimmyr:3.0.0
       
     # Verificar conexión SSH
     - name: Pruebas de SSH con el servidor
@@ -98,12 +97,12 @@ jobs:
             echo "${{ secrets.GHCR_PAT }}" | docker login ghcr.io -u Jimmy0016 --password-stdin
             
             # Descargar la imagen explícitamente
-            docker pull ghcr.io/jimmy0016/jimmy:3.0.0
+            docker pull ghcr.io/jimmy0016/jimmyr:3.0.0
 
-            docker stack rm jimmy || true
+            docker stack rm rugal || true
             sleep 10
             # Despliegue
-            docker stack deploy --with-registry-auth --resolve-image always -c jimmy.yml jimmy
+            docker stack deploy --with-registry-auth --resolve-image always -c stack.yml rugal
             
             echo "Despliegue enviado a Swarm."
             
